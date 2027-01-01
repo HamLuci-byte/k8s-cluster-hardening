@@ -1,0 +1,19 @@
+# Weak on purpose (finding 2): the web app's account has full cluster control.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: shop-web-admin}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: cluster-admin}
+subjects: [{kind: ServiceAccount, name: web, namespace: shop-web}]
+---
+# Weak on purpose (finding 1): requests with no credentials can list pods.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: anonymous-pod-reader, namespace: shop-web}
+rules:
+  - {apiGroups: [""], resources: [pods], verbs: [get, list]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: anonymous-pod-reader, namespace: shop-web}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: anonymous-pod-reader}
+subjects: [{apiGroup: rbac.authorization.k8s.io, kind: User, name: system:anonymous}]

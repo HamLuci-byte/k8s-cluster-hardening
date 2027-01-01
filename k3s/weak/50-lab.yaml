@@ -1,0 +1,4 @@
+# Weak on purpose (finding 1). k3s sets anonymous-auth=false by default.
+# Audit logging, secrets encryption and CIS settings stay at their defaults.
+kube-apiserver-arg:
+  - anonymous-auth=true
