@@ -1,0 +1,16 @@
+# cluster credentials and keys: never commit
+k3s.yaml
+k3s-lab.yaml
+*kubeconfig*
+node-token
+*token*.txt
+*.key
+*.pem
+encryption-config*.json
+encryption-state*.json
+*password*
+.env
+.DS_Store
+
+# local helper scripts
+scripts/
