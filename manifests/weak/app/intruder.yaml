@@ -1,0 +1,9 @@
+# Stands in for a compromised pod in an unrelated namespace.
+apiVersion: v1
+kind: Pod
+metadata: {name: intruder, namespace: intruder}
+spec:
+  containers:
+    - name: intruder
+      image: docker.io/library/redis:6.2.6
+      command: [sleep, infinity]

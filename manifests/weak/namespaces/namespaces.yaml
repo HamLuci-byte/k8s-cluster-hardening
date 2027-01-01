@@ -1,0 +1,12 @@
+# Weak on purpose (findings 3 and 4): no Pod Security labels, no NetworkPolicies.
+apiVersion: v1
+kind: Namespace
+metadata: {name: shop-web}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: shop-data}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: intruder}
